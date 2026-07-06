@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Latihan Image Slideshow</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            text-align:center;
+            margin-top:40px;
+            background:#f4f4f4;
+        }
+
+        img{
+            width:500px;
+            height:300px;
+            object-fit:cover;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.3);
+        }
+
+        button{
+            padding:10px 20px;
+            margin:15px;
+            font-size:16px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            background:royalblue;
+            color:white;
+        }
+
+        button:hover{
+            background:navy;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h2>Slideshow Gambar</h2>
+
+<img id="slide" src="" alt="Slideshow">
+
+<br>
+
+<button onclick="ubahSlide(-1)">Previous</button>
+
+<button onclick="ubahSlide(1)">Next</button>
+
+<script>
+
+let gambar=[
+
+"787567053591710915.jpg",
+
+"1096204365531187713.jpg",
+
+"Enhypen meme.jpg"
+
+];
+
+let index=0;
+
+const slide=document.getElementById("slide");
+
+function tampilkanSlide(){
+
+    slide.src=gambar[index];
+
+}
+
+function ubahSlide(arah){
+
+    index+=arah;
+
+    if(index>=gambar.length){
+
+        index=0;
+
+    }
+
+    if(index<0){
+
+        index=gambar.length-1;
+
+    }
+
+    tampilkanSlide();
+
+}
+
+tampilkanSlide();
+
+</script>
+
+</body>
+</html>

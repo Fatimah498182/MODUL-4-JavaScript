@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Latihan To-Do List</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            margin:40px;
+        }
+
+        input{
+            width:250px;
+            padding:10px;
+        }
+
+        button{
+            padding:10px 15px;
+            cursor:pointer;
+            border:none;
+            border-radius:5px;
+            margin-left:5px;
+        }
+
+        .btnTambah{
+            background:royalblue;
+            color:white;
+        }
+
+        .btnHapus{
+            background:crimson;
+            color:white;
+            margin-left:10px;
+        }
+
+        li{
+            margin:10px 0;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h2>Aplikasi To-Do List</h2>
+
+<input
+type="text"
+id="inputTodo"
+placeholder="Masukkan tugas...">
+
+<button class="btnTambah" onclick="tambahTugas()">
+
+Tambah
+
+</button>
+
+<ul id="daftarTugas"></ul>
+
+<script>
+
+let tugas = [];
+
+function tambahTugas(){
+
+    let input = document.getElementById("inputTodo");
+
+    if(input.value.trim() === "") return;
+
+    tugas.push(input.value);
+
+    input.value = "";
+
+    tampilkanDaftar();
+
+}
+
+function hapusTugas(index){
+
+    tugas.splice(index,1);
+
+    tampilkanDaftar();
+
+}
+
+function tampilkanDaftar(){
+
+    let daftar = document.getElementById("daftarTugas");
+
+    daftar.innerHTML = "";
+
+    for(let i=0;i<tugas.length;i++){
+
+        daftar.innerHTML +=
+
+        "<li>" +
+
+        tugas[i] +
+
+        "<button class='btnHapus' onclick='hapusTugas(" +
+
+        i +
+
+        ")'>Hapus</button></li>";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

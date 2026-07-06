@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Toko Elektronik Cepat</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+
+body{
+    background:#f5f7fa;
+    font-family:Arial,sans-serif;
+}
+
+.hero{
+    background:#0d6efd;
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+
+.hero h1{
+    font-weight:bold;
+}
+
+#jam{
+    font-size:20px;
+    font-weight:bold;
+}
+
+.card img{
+    height:230px;
+    object-fit:cover;
+}
+
+.produk-item{
+    cursor:pointer;
+    transition:.3s;
+}
+
+.produk-item:hover{
+    transform:scale(1.02);
+    background:#f1f1f1;
+}
+
+#slideImage{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.output{
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+footer{
+    background:#212529;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">
+Toko Elektronik Cepat
+</a>
+
+<button class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link active" href="#">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#">Produk</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#">Pesan</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#">Kontak</a>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="hero">
+
+<h1>Toko Elektronik Cepat</h1>
+
+<p id="tanggal"></p>
+
+<div id="jam"></div>
+
+</div>
+
+<div class="container mt-5">
+
+<div class="row">
+
+<div class="col-lg-8">
+
+<img id="slideImage"
+src="787567053591710915.jpg"
+class="img-fluid">
+
+<div class="text-center mt-3">
+
+<button
+class="btn btn-primary"
+onclick="gantiSlide(-1)">
+Previous
+</button>
+
+<button
+class="btn btn-success"
+onclick="gantiSlide(1)">
+Next
+</button>
+
+</div>
+
+<h3
+class="mt-4"
+id="namaProduk">
+Loading...
+</h3>
+
+<h4
+class="text-danger"
+id="hargaProduk">
+Rp0
+</h4>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+Daftar Produk
+
+</div>
+
+<ul class="list-group list-group-flush" id="daftarProduk">
+
+<!-- Diisi JavaScript -->
+
+</ul>
+
+</div>
+
+<br>
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+Form Pemesanan
+
+</div>
+
+<div class="card-body">
+
+<div class="mb-3">
+
+<label>Nama Pemesan</label>
+
+<input
+type="text"
+class="form-control"
+id="nama">
+
+</div>
+
+<div class="mb-3">
+
+<label>Jumlah Pesan</label>
+
+<input
+type="number"
+class="form-control"
+id="jumlah">
+
+</div>
+
+<div class="mb-3">
+
+<label>Kode Promo</label>
+
+<input
+type="text"
+class="form-control"
+id="promo"
+placeholder="DISKON10">
+
+</div>
+
+<button
+class="btn btn-success w-100"
+onclick="pesanProduk()">
+
+Pesan Sekarang
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="row">
+
+<div class="col">
+
+<div class="output">
+
+<h3>Ringkasan Pesanan</h3>
+
+<hr>
+
+<p id="hasil">
+
+Belum ada pesanan.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<h5>Toko Elektronik Cepat</h5>
+
+<p>
+
+Copyright © 2026
+
+</p>
+
+</footer>
+
+<script>
+
+const produk = [
+
+{
+    nama:"Laptop Gaming",
+    harga:12000000,
+    gambar:"laptop gaming.jpg"
+},
+
+{
+    nama:"Smartphone Android",
+    harga:4500000,
+    gambar:"android.jpg"
+},
+
+{
+    nama:"Headset Wireless",
+    harga:850000,
+    gambar:"Headset Wireless.jpg"
+}
+
+];
+
+let indexProduk = 0;
+
+const daftar = document.getElementById("daftarProduk");
+
+function formatRupiah(angka){
+
+    return "Rp " + angka.toLocaleString("id-ID");
+
+}
+
+function tampilkanProduk(){
+
+    document.getElementById("slideImage").src =
+    produk[indexProduk].gambar;
+
+    document.getElementById("namaProduk").innerHTML =
+    produk[indexProduk].nama;
+
+    document.getElementById("hargaProduk").innerHTML =
+    formatRupiah(produk[indexProduk].harga);
+
+}
+
+function gantiSlide(arah){
+
+    indexProduk += arah;
+
+    if(indexProduk >= produk.length){
+
+        indexProduk = 0;
+
+    }
+
+    if(indexProduk < 0){
+
+        indexProduk = produk.length-1;
+
+    }
+
+    tampilkanProduk();
+
+}
+
+for(let i=0;i<produk.length;i++){
+
+    daftar.innerHTML +=
+
+    `<li class="list-group-item produk-item"
+    onclick="pilihProduk(${i})">
+
+    <strong>${produk[i].nama}</strong><br>
+
+    ${formatRupiah(produk[i].harga)}
+
+    </li>`;
+
+}
+
+function pilihProduk(i){
+
+    indexProduk=i;
+
+    tampilkanProduk();
+
+}
+
+function pesanProduk(){
+
+    let nama=document.getElementById("nama").value.trim();
+
+    let jumlah=parseInt(document.getElementById("jumlah").value);
+
+    let promo=document.getElementById("promo").value.toUpperCase();
+
+    if(nama==""){
+
+        alert("Nama harus diisi!");
+
+        return;
+
+    }
+
+    if(isNaN(jumlah)||jumlah<=0){
+
+        alert("Jumlah tidak valid!");
+
+        return;
+
+    }
+
+    let subtotal=produk[indexProduk].harga*jumlah;
+
+    let diskon=0;
+
+    if(promo=="DISKON10"){
+
+        diskon=subtotal*0.10;
+
+    }
+
+    let total=subtotal-diskon;
+
+    document.getElementById("hasil").innerHTML=
+
+    "<b>Nama Pemesan :</b> "+nama+"<br><br>"+
+
+    "<b>Produk :</b> "+produk[indexProduk].nama+"<br><br>"+
+
+    "<b>Harga :</b> "+formatRupiah(produk[indexProduk].harga)+"<br><br>"+
+
+    "<b>Jumlah :</b> "+jumlah+"<br><br>"+
+
+    "<b>Subtotal :</b> "+formatRupiah(subtotal)+"<br><br>"+
+
+    "<b>Diskon :</b> "+formatRupiah(diskon)+"<br><br>"+
+
+    "<b>Total Bayar :</b> <span class='text-danger fw-bold'>"+
+
+    formatRupiah(total)+
+
+    "</span>";
+
+}
+
+function updateJam(){
+
+    const sekarang=new Date();
+
+    document.getElementById("tanggal").innerHTML=
+
+    sekarang.toLocaleDateString("id-ID",{
+
+        weekday:"long",
+
+        day:"numeric",
+
+        month:"long",
+
+        year:"numeric"
+
+    });
+
+    document.getElementById("jam").innerHTML=
+
+    sekarang.toLocaleTimeString("id-ID");
+
+}
+
+setInterval(updateJam,1000);
+
+updateJam();
+
+tampilkanProduk();
+
+</script>
+
+</body>
+</html>

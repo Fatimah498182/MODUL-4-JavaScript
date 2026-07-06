@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Latihan Validasi Form</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            margin:40px;
+        }
+
+        input{
+            width:250px;
+            padding:10px;
+            margin-top:5px;
+            margin-bottom:10px;
+        }
+
+        .error{
+            color:red;
+            font-size:14px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:royalblue;
+            color:white;
+            border:none;
+            cursor:pointer;
+            border-radius:5px;
+        }
+
+        button:hover{
+            background:navy;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h2>Form Registrasi Mahasiswa</h2>
+
+<form onsubmit="return validasiForm()">
+
+    <label>Nama Lengkap</label><br>
+
+    <input type="text" id="nama">
+
+    <div id="errorNama" class="error"></div>
+
+    <label>Email</label><br>
+
+    <input type="email" id="email">
+
+    <div id="errorEmail" class="error"></div>
+
+    <br>
+
+    <button type="submit">Daftar</button>
+
+</form>
+
+<script>
+
+function validasiForm(){
+
+    let nama = document.getElementById("nama").value.trim();
+
+    let email = document.getElementById("email").value.trim();
+
+    document.getElementById("errorNama").innerHTML = "";
+
+    document.getElementById("errorEmail").innerHTML = "";
+
+    let valid = true;
+
+    if(nama === ""){
+
+        document.getElementById("errorNama").innerHTML =
+        "Nama tidak boleh kosong.";
+
+        valid = false;
+
+    }
+
+    if(email === ""){
+
+        document.getElementById("errorEmail").innerHTML =
+        "Email tidak boleh kosong.";
+
+        valid = false;
+
+    }
+
+    if(valid){
+
+        alert("Registrasi berhasil!");
+
+    }
+
+    return valid;
+
+}
+
+</script>
+
+</body>
+</html>

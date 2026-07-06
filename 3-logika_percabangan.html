@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Latihan Diskon Belanja</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input{
+            padding:10px;
+            width:220px;
+            font-size:16px;
+        }
+
+        button{
+            padding:10px 20px;
+            font-size:16px;
+            cursor:pointer;
+            background-color:royalblue;
+            color:white;
+            border:none;
+            border-radius:5px;
+        }
+
+        button:hover{
+            background-color:navy;
+        }
+
+        #hasil{
+            margin-top:20px;
+            font-size:18px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h2>Program Cek Diskon Belanja</h2>
+
+<p>Masukkan Total Belanja</p>
+
+<input
+type="number"
+id="totalBelanja"
+placeholder="Masukkan total belanja">
+
+<br><br>
+
+<button onclick="cekDiskon()">
+
+Hitung Diskon
+
+</button>
+
+<div id="hasil"></div>
+
+<script>
+
+function cekDiskon(){
+
+    let total =
+    parseFloat(document.getElementById("totalBelanja").value);
+
+    let hasil = "";
+
+    if(isNaN(total)){
+
+        hasil = "Silakan masukkan angka yang benar.";
+
+    }
+
+    else if(total >= 250000){
+
+        let diskon = total * 0.15;
+
+        hasil =
+        "<h3>Selamat!</h3>" +
+        "Anda mendapat diskon <b>15%</b><br>" +
+        "Potongan: Rp " + diskon.toLocaleString('id-ID') +
+        "<br>Total Bayar: <b>Rp " +
+        (total-diskon).toLocaleString('id-ID') +
+        "</b>";
+
+    }
+
+    else{
+
+        hasil =
+        "Belanja Anda belum mendapatkan diskon.<br>" +
+        "Total Bayar: <b>Rp " +
+        total.toLocaleString('id-ID') +
+        "</b>";
+
+    }
+
+    document.getElementById("hasil").innerHTML = hasil;
+
+}
+
+</script>
+
+</body>
+</html>

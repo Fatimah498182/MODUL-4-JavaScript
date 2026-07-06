@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Latihan Manipulasi DOM</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        h1{
+            color: steelblue;
+            transition: 0.3s;
+        }
+
+        button{
+            padding: 12px 20px;
+            font-size: 16px;
+            background: royalblue;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: darkblue;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1 id="judul">Belajar JavaScript DOM</h1>
+
+<button onclick="ubahTeks()">Klik Saya</button>
+
+<script>
+
+function ubahTeks(){
+
+    var elemenJudul = document.getElementById("judul");
+
+    elemenJudul.innerHTML = "DOM Berhasil Dimanipulasi";
+
+    elemenJudul.style.color = "crimson";
+
+    elemenJudul.style.fontSize = "36px";
+
+}
+
+</script>
+
+</body>
+</html>
